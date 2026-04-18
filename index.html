@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HELIX | Parabolic Trough Solar Collector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --gold: #e94560;
+            --light: #eaeaea;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--primary);
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        /* Sticky Navigation */
+        .sticky-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            height: 40px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--gold);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+            opacity: 0.1;
+            top: -200px;
+            right: -200px;
+        }
+
+        .hero-content {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-logo {
+            width: 200px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(234, 234, 234, 0.8);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--glass);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--white);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .section-header p {
+            color: rgba(234, 234, 234, 0.7);
+            margin-top: 20px;
+        }
+
+        /* About */
+        .about {
+            background: var(--secondary);
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            margin-bottom: 40px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            color: rgba(234, 234, 234, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Stages Grid */
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .stage-item {
+            background: var(--glass);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .stage-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stage-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .stage-content {
+            padding: 20px;
+        }
+
+        .stage-content h3 {
+            color: var(--white);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .stage-content p {
+            color: rgba(234, 234, 234, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* CAD Designs */
+        .designs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .design-item {
+            background: var(--glass);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .design-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .design-item img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .design-item h3 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .design-item p {
+            color: rgba(234, 234, 234, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Supervisors */
+        .supervisors {
+            background: var(--secondary);
+        }
+
+        .supervisors-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .supervisor-item {
+            background: var(--glass);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+
+        .supervisor-item i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .supervisor-item h3 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .supervisor-role {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .supervisor-item p {
+            color: rgba(234, 234, 234, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Team - List Layout */
+        .team-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: var(--glass);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .team-member:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateX(10px);
+        }
+
+        .team-member.leader {
+            background: rgba(233, 69, 96, 0.1);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+
+        .team-member.leader:hover {
+            background: rgba(233, 69, 96, 0.15);
+        }
+
+        .member-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid transparent;
+        }
+
+        .team-member.leader .member-image {
+            border-color: var(--gold);
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-info h3 {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .member-role {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .member-tasks {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .task-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: rgba(234, 234, 234, 0.8);
+        }
+
+        .leader-badge {
+            background: var(--gold);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Videos */
+        .videos {
+            background: var(--secondary);
+        }
+
+        .video-placeholder {
+            text-align: center;
+            padding: 60px;
+            background: var(--glass);
+            border-radius: 20px;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .video-placeholder i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            padding: 60px 20px 30px;
+            border-top: 1px solid var(--glass);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(234, 234, 234, 0.7);
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-logo {
+            width: 120px;
+            margin-bottom: 15px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--glass);
+            color: rgba(234, 234, 234, 0.5);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--secondary);
+            border-radius: 20px;
+            max-width: 400px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--white);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .modal-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+        }
+
+        .modal-info {
+            padding: 25px;
+        }
+
+        .modal-info h2 {
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .modal-role {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .team-member {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .member-tasks {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav">
+        <div class="nav-container">
+            <img src="/mnt/agents/upload/img988.jpg" alt="HELIX" class="nav-logo">
+            <ul class="nav-menu">
+                <li><a href="#about">عن المشروع</a></li>
+                <li><a href="#stages">مراحل المشروع</a></li>
+                <li><a href="#designs">التصاميم</a></li>
+                <li><a href="#supervisors">الإشراف</a></li>
+                <li><a href="#team">فريق العمل</a></li>
+                <li><a href="#gallery">معرض الصور</a></li>
+                <li><a href="#videos">الفيديوهات</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="/mnt/agents/upload/img309.jpg" alt="HELIX Logo" class="hero-logo">
+            <h1>Parabolic Trough Solar Collector</h1>
+            <p>مشروع HELIX - نظام متقدم لجمع الطاقة الشمسية المركزة</p>
+            <div class="hero-badges">
+                <span class="badge"><i class="fas fa-sun"></i> طاقة متجددة</span>
+                <span class="badge"><i class="fas fa-leaf"></i> صديق للبيئة</span>
+                <span class="badge"><i class="fas fa-cogs"></i> تقنية متقدمة</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <div class="section-header">
+            <h2>عن المشروع</h2>
+            <p>تعرف على تقنية Parabolic Trough المتقدمة</p>
+        </div>
+        <div class="about-content">
+            <p class="about-text">
+                مشروع HELIX هو نظام متقدم لجمع الطاقة الشمسية باستخدام تقنية Parabolic Trough، 
+                حيث يتم تركيز أشعة الشمس على أنابيب امتصاص خاصة لتسخين سائل حراري وإنتاج طاقة كهربائية نظيفة ومستدامة.
+            </p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">60-80%</div>
+                    <div class="stat-label">كفاءة التحويل</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">14</div>
+                    <div class="stat-label">عضو في الفريق</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">انبعاثات كربونية</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stages -->
+    <section id="stages">
+        <div class="section-header">
+            <h2>مراحل المشروع</h2>
+            <p>رحلة المشروع من التصميم حتى التنفيذ الفعلي</p>
+        </div>
+        <div class="stages-grid">
+            <div class="stage-item">
+                <img src="/mnt/agents/upload/1(4).png" alt="المحطة">
+                <div class="stage-content">
+                    <h3>المحطة الشمسية</h3>
+                    <p>منظر جوي للمحطة في مدينة الأبحاث العلمية</p>
+                </div>
+            </div>
+            <div class="stage-item">
+                <img src="/mnt/agents/upload/2018-636552449911122695-112.jpg" alt="المرايا">
+                <div class="stage-content">
+                    <h3>المرايا المقعرة</h3>
+                    <p>تركيب المرايا لعكس أشعة الشمس</p>
+                </div>
+            </div>
+            <div class="stage-item">
+                <img src="/mnt/agents/upload/2018-636552449914781144-478.jpg" alt="الأنابيب">
+                <div class="stage-content">
+                    <h3>الأنابيب الحرارية</h3>
+                    <p>نظام نقل السائل الحراري</p>
+                </div>
+            </div>
+            <div class="stage-item">
+                <img src="/mnt/agents/upload/2018-636552449915093539-509.jpg" alt="الهيكل">
+                <div class="stage-content">
+                    <h3>الهيكل المعدني</h3>
+                    <p>الدعامات والهيكل الداعم</p>
+                </div>
+            </div>
+            <div class="stage-item">
+                <img src="/mnt/agents/upload/2018-636552449915249964-524.jpg" alt="الوصلات">
+                <div class="stage-content">
+                    <h3>وصلات الأنابيب</h3>
+                    <p>نظام الوصلات المرنة</p>
+                </div>
+            </div>
+            <div class="stage-item">
+                <img src="/mnt/agents/upload/2018-636552449916041327-604.jpg" alt="التفاصيل">
+                <div class="stage-content">
+                    <h3>تفاصيل المرايا</h3>
+                    <p>السطح العاكس عالي الكفاءة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAD Designs -->
+    <section id="designs">
+        <div class="section-header">
+            <h2>التصاميم الهندسية</h2>
+            <p>تصاميم SolidWorks CAD ثلاثية الأبعاد</p>
+        </div>
+        <div class="designs-grid">
+            <div class="design-item">
+                <img src="/mnt/agents/upload/Screenshot 2026-04-18 025550.png" alt="Technical Drawing">
+                <h3>رسم هندسي تفصيلي</h3>
+                <p>مخطط CAD مع الأبعاد الدقيقة</p>
+            </div>
+            <div class="design-item">
+                <img src="/mnt/agents/upload/Screenshot 2026-04-18 025400.png" alt="Pulley">
+                <h3>نظام البكرات</h3>
+                <p>تصميم نظام البكرات الميكانيكي</p>
+            </div>
+            <div class="design-item">
+                <img src="/mnt/agents/upload/WhatsApp Image 2026-04-18 at 1.55.38 AM.jpeg" alt="Bearing">
+                <h3>تجميع المحامل</h3>
+                <p>نظام المحامل الداعم</p>
+            </div>
+            <div class="design-item">
+                <img src="/mnt/agents/upload/WhatsApp Image 2026-04-18 at 1.55.39 AM (1).jpeg" alt="Assembly">
+                <h3>التجميع الكامل</h3>
+                <p>النموذج ثلاثي الأبعاد الكامل</p>
+            </div>
+            <div class="design-item">
+                <img src="/mnt/agents/upload/WhatsApp Image 2026-04-18 at 1.55.39 AM (2).jpeg" alt="Mirror Support">
+                <h3>دعامات المرايا</h3>
+                <p>هيكل دعم المرايا المقعرة</p>
+            </div>
+            <div class="design-item">
+                <img src="/mnt/agents/upload/WhatsApp Image 2026-04-18 at 1.55.38 AM (1).jpeg" alt="Pipe">
+                <h3>وصلات الأنابيب</h3>
+                <p>تفاصيل الوصلات الحرارية</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supervisors -->
+    <section id="supervisors" class="supervisors">
+        <div class="section-header">
+            <h2>الإشراف</h2>
+            <p>تحت إشراف نخبة من الأساتذة والدكاترة</p>
+        </div>
+        <div class="supervisors-list">
+            <div class="supervisor-item">
+                <i class="fas fa-user-tie"></i>
+                <h3>Pr.Dr. Mohamed Hassan</h3>
+                <div class="supervisor-role">Project Supervisor</div>
+                <p>المشرف الرئيسي على المشروع</p>
+            </div>
+            <div class="supervisor-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Dr/Sherif Kamal</h3>
+                <div class="supervisor-role">Subject Matter Specialist</div>
+                <p>المشرف الموضوعي المتخصص</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team">
+        <div class="section-header">
+            <h2>فريق العمل</h2>
+            <p>14 عضواً يعملون معاً لتحقيق الرؤية</p>
+        </div>
+        <div class="team-list" id="teamList">
+            <!-- Team members will be inserted here -->
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+        <div class="section-header">
+            <h2>معرض الصور</h2>
+            <p>لحظات من رحلة المشروع</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="/mnt/agents/upload/تصميم بدون عنوان (1).png" alt="Team">
+            </div>
+            <div class="gallery-item">
+                <img src="/mnt/agents/upload/تصميم بدون عنوان (4).png" alt="Member">
+            </div>
+            <div class="gallery-item">
+                <img src="/mnt/agents/upload/تصميم بدون عنوان (10).png" alt="Presentation">
+            </div>
+            <div class="gallery-item">
+                <img src="/mnt/agents/upload/WhatsApp Image 2025-12-17 at 21.44.03_43c644db.jpg" alt="SRTA">
+            </div>
+            <div class="gallery-item">
+                <img src="/mnt/agents/upload/WhatsApp Image 2025-12-17 at 21.44.06_66b6f3eb.jpg" alt="Visit">
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos -->
+    <section id="videos" class="videos">
+        <div class="section-header">
+            <h2>الفيديوهات</h2>
+            <p>لقطات فيديو من المشروع</p>
+        </div>
+        <div class="video-placeholder">
+            <i class="fas fa-video"></i>
+            <h3>قريباً</h3>
+            <p>سيتم إضافة الفيديوهات قريباً</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="/mnt/agents/upload/img988.jpg" alt="HELIX" class="footer-logo">
+                <p>مشروع HELIX - Parabolic Trough Solar Collector</p>
+            </div>
+            <div class="footer-section">
+                <h3>تواصل معنا</h3>
+                <p>helix.project@btu.edu.eg</p>
+                <p>جامعة بني سويف التكنولوجية</p>
+            </div>
+            <div class="footer-section">
+                <h3>QR Code</h3>
+                <img src="/mnt/agents/upload/Screenshot 2026-04-18 030438.png" alt="QR" style="width: 100px; border-radius: 10px;">
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 HELIX Project. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <img src="" alt="" class="modal-image" id="modalImage">
+            <div class="modal-info">
+                <h2 id="modalName"></h2>
+                <div class="modal-role" id="modalRole"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Team data - Ordered exactly as in the book
+        const teamData = [
+            { name: "Ahmed Hussein Abdullah", role: "DOC - WORK", image: "/mnt/agents/upload/Screenshot 2026-04-18 030034.png" },
+            { name: "Ahmed Mohamed Abdel Monsef", role: "DOC - WORK", image: "/mnt/agents/upload/Screenshot 2026-04-18 025926.png" },
+            { name: "Alber Osama Ayad Fayek", role: "EMP - GD - MD", image: "/mnt/agents/upload/Screenshot 2026-04-18 030227.png" },
+            { name: "Aya Mohamed Heggo Gaflan", role: "ME2 - EMB - SIM", image: "/mnt/agents/upload/Screenshot 2026-04-18 025837.png" },
+            { name: "Basma Mohamed Hussein", role: "ME2 - RES - DOC", image: "/mnt/agents/upload/Screenshot 2026-04-18 030119.png" },
+            { name: "Khaled Abdel Nasser Youssef", role: "TL - MDE1", image: "/mnt/agents/upload/Screenshot 2026-04-18 025713.png", isLeader: true },
+            { name: "Khaled Mostafa Hammad", role: "TEST - SE - PE", image: "/mnt/agents/upload/Screenshot 2026-04-18 025949.png" },
+            { name: "Selvia Sameh Gerges", role: "SE - PE - RES", image: "/mnt/agents/upload/Screenshot 2026-04-18 025859.png" },
+            { name: "Soliman Ehab Soliman Arab", role: "DOC - WORK", image: "/mnt/agents/upload/Screenshot 2026-04-18 030343.png" },
+            { name: "Seham Ramadan Mohamed", role: "SE - PE - EMB", image: "/mnt/agents/upload/Screenshot 2026-04-18 030055.png" },
+            { name: "Amr Elrawy Abdel Aziz", role: "Engineer & Web Developer - EMB - MD", image: "/mnt/agents/upload/Screenshot 2026-04-18 030012.png" },
+            { name: "Farouk Mohamed Farouk", role: "EMB - SIM - TEST", image: "/mnt/agents/upload/Screenshot 2026-04-18 025751.png" },
+            { name: "Nancy Sayed Abdel Aziz Garhy", role: "RES - DOC - SE", image: "/mnt/agents/upload/Screenshot 2026-04-18 030141.png" },
+            { name: "Hadeer Fawzy Fathy Mahmoud", role: "ME2 - RES", image: "/mnt/agents/upload/image.png" }
+        ];
+
+        // Render team list
+        function renderTeam() {
+            const container = document.getElementById('teamList');
+            container.innerHTML = teamData.map((member, index) => {
+                const tasks = member.role.split(' - ');
+                const mainRole = tasks[0];
+                const otherTasks = tasks.slice(1);
+
+                return `
+                    <div class="team-member ${member.isLeader ? 'leader' : ''}" onclick="openModal(${index})">
+                        <img src="${member.image}" alt="${member.name}" class="member-image">
+                        <div class="member-info">
+                            <h3>${member.name}</h3>
+                            <div class="member-role">${mainRole}</div>
+                            <div class="member-tasks">
+                                ${otherTasks.map(task => `<span class="task-badge">${task}</span>`).join('')}
+                            </div>
+                        </div>
+                        ${member.isLeader ? '<span class="leader-badge">Team Leader</span>' : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Modal functions
+        function openModal(index) {
+            const member = teamData[index];
+            document.getElementById('modalImage').src = member.image;
+            document.getElementById('modalName').textContent = member.name;
+            document.getElementById('modalRole').textContent = member.role;
+            document.getElementById('modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            renderTeam();
+        });
+    </script>
+</body>
+</html>
